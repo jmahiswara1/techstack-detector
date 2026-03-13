@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Tech Stack Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="page-header-left">
+        <img src="icons/icon48.png" alt="Logo" class="page-logo">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Configure your extension</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="settings-sections">
+      <section class="settings-section">
+        <h2 class="section-title">Scan Mode</h2>
+        <p class="section-desc">Choose when to detect technologies on web pages.</p>
+        <div class="radio-group">
+          <label class="radio-option" id="autoOption">
+            <input type="radio" name="scanMode" value="auto" checked>
+            <div class="radio-content">
+              <span class="radio-label">Automatic</span>
+              <span class="radio-desc">Scan every page you visit automatically</span>
+            </div>
+          </label>
+          <label class="radio-option" id="ondemandOption">
+            <input type="radio" name="scanMode" value="ondemand">
+            <div class="radio-content">
+              <span class="radio-label">On-demand</span>
+              <span class="radio-desc">Only scan when you open the popup</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2 class="section-title">Data</h2>
+        <p class="section-desc">Manage stored data from scans.</p>
+        <button id="clearHistoryBtn" class="btn btn-danger">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          Clear All History
+        </button>
+      </section>
+
+      <section class="settings-section">
+        <h2 class="section-title">About</h2>
+        <div class="about-info">
+          <div class="about-row">
+            <span class="about-label">Version</span>
+            <span class="about-value">1.0.0</span>
+          </div>
+          <div class="about-row">
+            <span class="about-label">Technologies tracked</span>
+            <span class="about-value" id="techCount">—</span>
+          </div>
+          <div class="about-row">
+            <span class="about-label">Detection methods</span>
+            <span class="about-value">DOM, Globals, Scripts, Meta, Headers, Cookies, CDN</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

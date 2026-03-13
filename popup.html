@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Stack Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-top">
+        <div class="logo-group">
+          <img src="icons/icon48.png" alt="Logo" class="logo-icon">
+          <h1 class="title">Tech Stack Detector</h1>
+        </div>
+        <div class="header-actions">
+          <button id="rescanBtn" class="icon-btn" title="Rescan page">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+            </svg>
+          </button>
+          <button id="exportBtn" class="icon-btn" title="Export results">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="domain-bar" id="domainBar">
+        <span class="domain-dot"></span>
+        <span id="domainText" class="domain-text">Loading...</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <div id="loadingState" class="state loading-state">
+        <div class="spinner"></div>
+        <p>Scanning technologies...</p>
+      </div>
+
+      <div id="emptyState" class="state empty-state" style="display:none;">
+        <div class="empty-icon">🔍</div>
+        <p class="empty-title">No technologies detected</p>
+        <p class="empty-desc">Try rescanning the page or visit a different website.</p>
+      </div>
+
+      <div id="resultsList" class="results-list" style="display:none;"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="history.html" target="_blank" class="footer-link" id="historyLink">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          History
+        </a>
+        <a href="settings.html" target="_blank" class="footer-link" id="settingsLink">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Settings
+        </a>
+      </div>
+      <span class="version">v1.0.0</span>
+    </footer>
+  </div>
+
+  <div id="exportMenu" class="export-menu" style="display:none;">
+    <button id="exportJSON" class="export-option">Copy as JSON</button>
+    <button id="exportText" class="export-option">Copy as Text</button>
+  </div>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
